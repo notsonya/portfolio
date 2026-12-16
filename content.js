@@ -57,7 +57,7 @@ const SLIDES = [
   { slug: 'ss-intro', project: '02', type: 'text-image', title: 'Noise as nutrient', textW: 500, img: SS + 'overview.jpg',
     body: [
       'The project aims to explore soil restoration in a completely new way: Can soil noise shape microbial growth? Recordings of soil sounds, from forest and city, were played back to bacteria and mycelium strains inoculated in both petri dishes and liquid cultures, to assess whether different soundscapes impact their growth. What if we could use sound alone to restore soils?',
-      { light: true, t: 'Completed as a part of the biodesign challenge 2026 with Lorenza Di Battista, Adele Dutilloy, David Quartey and Pheobe riley Law' },
+      { light: true, t: 'Completed as a part of the biodesign challenge 2026 with Lorenza Di Battista, Adele Dutilloy, David Quartey and Pheobe riley Law. Completed as a part of the Biodesign Challenge Sprint 2026 with Lorenza Di Battista, Adele Dutilloy, David Quartey and Pheobe riley Law. Received the “Outstanding Community Lab Design” award. My role: hardware research; fieldwork: recording soil at Epping Forest or Dalston; building the playback boxes (plywood, insulation, transducers, amp); culturing and setup of the bacteria and mycelium' },
     ] },
   { slug: 'ss-question', project: '02', type: 'center', title: 'The question',
     body: [
