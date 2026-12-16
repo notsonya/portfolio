@@ -22,7 +22,7 @@ const ROWS = ['After 2 days', 'After 5 days', 'After 8 days'];
 
 const PW = 'img/punch-weave/', SS = 'img/subvisible/', PM = 'img/puremeow/',
       CAD = 'img/cad/', BC = 'img/bcursor/', CC = 'img/ceramic-compass/';
-const LEDS = [{ src: CAD + 'led-1.jpg' }, { src: CAD + 'led-2.jpg' }, { src: CAD + 'led-3.jpg' }];
+const LEDS = [{ src: CAD + 'led-1.jpg' }, { src: CAD + 'led-2.gif' }, { src: CAD + 'led-3.jpg' }];
 
 /* "url" = the thing to embed. While it is empty, "img" is shown instead. */
 const SLIDES = [
@@ -32,15 +32,18 @@ const SLIDES = [
   /* ---------- 01 PUNCH & WEAVE: 2–16 ---------- */
   { slug: 'pw-title', project: '01', type: 'title', title: 'Punch and Weave', text: 'Punch and Weave' },
   { slug: 'pw-hero', project: '01', type: 'hero', title: '“punch and weave”', caption: '“punch and weave”', img: PW + 'hero.jpg' },
-  { slug: 'pw-statement', project: '01', type: 'text-image', title: 'A generative punch card reader', textW: 560, img: PW + 'ascii.png',
+  { slug: 'pw-statement', project: '01', type: 'text-image', title: 'A generative punch card reader',
+    caption: 'Card → camera → computer vision → L-system → output', textW: 560, img: PW + 'ascii.png',
     body: [
       '<i>A generative punch card reader</i>',
       'Mark a paper card by hand and watch it grow into an ASCII drawing that looks like a digital doily.',
       'Punch & Weave reimagines the punch card, a forgotten ancestor of both weaving and computing, as a tangible design tool. Riso-printed cards are scanned by a steel and acrylic reader and interpreted by interacting L-systems. It is a counter-proposal to the polished, default-driven software that shapes how designers make images.',
     ] },
-  { slug: 'pw-web', project: '01', type: 'embed', title: 'Software: website', caption: 'software', url: '', img: PW + 'hero.jpg' },
+  { slug: 'pw-web', project: '01', type: 'embed', title: 'Software: website', caption: 'software',
+    url: 'https://notsonya.github.io/punch-and-weave/', img: PW + 'hero.jpg', activeOnly: true },
   { slug: 'pw-why', project: '01', type: 'image', title: 'Why punch cards?', caption: 'why punch cards?', img: PW + 'why-timeline.png' },
-  { slug: 'pw-options', project: '01', type: 'image', title: 'Initial software tool options', caption: 'initial software tool options', img: PW + 'options.gif' },
+  { slug: 'pw-options', project: '01', type: 'stack', title: 'Initial software tool options', caption: 'initial software tool output options',
+    imgs: [PW + 'options.gif', PW + 'options.png'] },
   { slug: 'pw-workshop', project: '01', type: 'image', title: 'Softer computing workshop',
     caption: 'development: possible softer computing application workshop I led', img: PW + 'workshop.jpg' },
   { slug: 'pw-hardware-sketch', project: '01', type: 'image', title: 'Hardware: sketches', caption: 'hardware', img: PW + 'hardware-sketches.png' },
@@ -51,7 +54,9 @@ const SLIDES = [
   { slug: 'pw-hw-use-2', project: '01', type: 'image', title: 'Hardware in use: exhibited', caption: 'hardware in use',
     img: PW + 'hardware-in-use-2.jpg', box: [1040, 130, 390, 670] },
   { slug: 'pw-in-use', project: '01', type: 'image', title: 'Tool in use', caption: 'tool in use', img: PW + 'tool-in-use.png' },
-  { slug: 'pw-enquiry', project: '01', type: 'embed', title: 'Full enquiry PDF', caption: 'full enquiry pdf (embedded)', url: '', img: PW + 'tool-in-use.png' },
+  { slug: 'pw-enquiry', project: '01', type: 'embed', title: 'Full enquiry PDF', caption: 'full enquiry pdf',
+    url: 'https://attachments.are.na/39969204/66ded7a0e97e2b348ff1cdbc45172015.pdf?1759245888',
+    img: PW + 'tool-in-use.png', activeOnly: true },
 
   /* ---------- 02 SUBVISIBLE SOUNDS: 17–29 ---------- */
   { slug: 'ss-title', project: '02', type: 'title', title: 'Subvisible Sounds', text: 'SUBVISIBLE SOUNDS:<br>NOISE AS NUTRIENT' },
@@ -108,7 +113,8 @@ const SLIDES = [
         'Interactive soundscape player / mixers',
         'Speculative applications: art and music, soil sound raves, festival installations, performance art, composting systems, citizen science, technology development, city planning' ] },
     ] },
-  { slug: 'ss-video', project: '02', type: 'embed', title: 'Video', caption: 'video (youtube video embedded)', url: '' },
+  { slug: 'ss-video', project: '02', type: 'embed', title: 'Video', caption: 'video (youtube video embedded)',
+    url: 'https://www.youtube.com/embed/DNV4kB_rglM', activeOnly: true },
 
   /* ---------- 03 pureMeow: 30–37 ---------- */
   { slug: 'pm-title', project: '03', type: 'title', title: 'pureMeow', text: 'pureMeow' },
@@ -122,7 +128,9 @@ const SLIDES = [
     caption: 'interactive audiovisual instrument and simulation environment based on the 20 things to do with the cats' },
   { slug: 'pm-dev', project: '03', type: 'tiles', title: 'Development', caption: 'development',
     imgs: [1, 2, 3, 4, 5, 6].map(n => ({ src: `${PM}dev-${n}.jpg` })) },
-  { slug: 'pm-software', project: '03', type: 'embed', title: 'Software', caption: 'software (embedded page)', url: '', img: PM + 'iklektik.jpg' },
+  { slug: 'pm-software', project: '03', type: 'embed', title: 'Software', caption: 'software (embedded page)',
+    url: 'https://notsonya.github.io/pureMeow/REBUILD_IN_PROCESS_PHASE4_fix/index.html', img: PM + 'iklektik.jpg',
+    activeOnly: true, allowMicrophone: true },
   { slug: 'pm-samples', project: '03', type: 'images', title: 'Protocol samples', caption: 'some protocol samples you could try', imgs: LEDS },
   { slug: 'pm-iklektik', project: '03', type: 'image', title: 'Iklektik', img: PM + 'iklektik.jpg',
     note: '[my friend Julia Halasy djing and me performing at Iklektik.]' },
@@ -212,7 +220,8 @@ const SLIDES = [
       'A Lens for Snap Specs, built in two days for a Specs hackathon on the theme <i>Bend Reality</i> (10–11 Dec 2026). You scan a real object. While its 3D shape brews in the cloud, you draw loops in the air to catch two textures from the room and splice them into one hybrid skin. Then a Geiger counter goes off. Turn till it screams, walk till it roars, and a rift opens in the wall. Your object comes out wearing the hybrid, and reality bends around it.',
       'My role: concept development → tool for bending the existent objects; the portal: its look and its screen-inversion shader; presentation',
     ] },
-  { slug: 'cc-demo', project: '06', type: 'embed', title: 'Demo', caption: 'demo - youtube video embedded', url: '', img: CC + 'viewer.jpg' },
+  { slug: 'cc-demo', project: '06', type: 'embed', title: 'Demo', caption: 'demo - youtube video embedded',
+    url: 'https://www.youtube.com/embed/qk01GhwsHj8', img: CC + 'viewer.jpg', activeOnly: true },
   { slug: 'cc-arch', project: '06', type: 'image', title: 'App architecture', caption: 'app architecture (mermaids)', dark: true, img: CC + 'architecture.png' },
   { slug: 'cc-portal-dev', project: '06', type: 'images', title: 'Portal development', caption: 'portal development',
     imgs: [{ src: CC + 'portal-dev-1.gif' }, { src: CC + 'portal-dev-2.gif' }] },

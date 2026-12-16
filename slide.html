@@ -21,6 +21,9 @@
   .box{position:absolute;display:flex;align-items:center;justify-content:center}
   .box img{max-width:100%;max-height:100%;object-fit:contain}
   .box iframe{width:100%;height:100%;border:0}
+  .image-stack{position:absolute;left:100px;right:100px;top:100px;bottom:100px;display:flex;
+    flex-direction:column;align-items:center;justify-content:center;gap:20px}
+  .image-stack img{max-width:100%;max-height:100%;object-fit:contain}
   .ph{width:100%;height:100%;min-height:60px;background:#eee;color:#999;display:grid;place-items:center;
     font:14px ui-monospace,Menlo,monospace;text-align:center;padding:10px;word-break:break-all}
   .note{font:14px/1.4 ui-monospace,Menlo,monospace;color:#a020f0;margin-top:10px}
@@ -67,7 +70,7 @@ const stage = document.getElementById('stage');
 
 const img = src => `<img src="${src}" alt="" onerror="ph(this)">`;
 function ph(el){ const d=document.createElement('div'); d.className='ph'; d.textContent=el.getAttribute('src'); el.replaceWith(d); }
-const media = () => s.url ? `<iframe src="${s.url}" loading="lazy" allowfullscreen></iframe>`
+const media = () => s.url ? `<iframe src="${s.url}" loading="lazy"${s.allowMicrophone ? ' allow="microphone"' : ''} allowfullscreen></iframe>`
   : s.img ? img(s.img) : `<div class="ph">add "url" for this embed</div>`;
 const box = (inner, [x, y, w, h] = s.box || [200, 120, 1200, 650]) =>
   `<div class="box" style="left:${x}px;top:${y}px;width:${w}px;height:${h}px">${inner}</div>`;
@@ -96,6 +99,8 @@ const R = {
 
   images: () => chrome() + `<div class="row">${s.imgs.map(f =>
     `<figure><div class="im">${img(f.src)}</div>${f.note ? `<div class="note">${f.note}</div>` : ''}</figure>`).join('')}</div>`,
+
+  stack: () => chrome() + `<div class="image-stack">${s.imgs.map(src => img(src)).join('')}</div>`,
 
   tiles: () => chrome() + `<div class="abs" style="left:70px;right:70px;top:140px;height:620px;display:grid;
       grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(2,1fr);gap:24px">${s.imgs.map(f =>
