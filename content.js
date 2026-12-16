@@ -10,13 +10,6 @@ const PROJECTS = {
   '06': '06 · Ceramic Compass',
 };
 
-const D = name => {
-  const out = [];
-  for (const d of [2, 5, 8])
-    for (const c of ['control', 'human', 'path', 'log'])
-      out.push(`img/subvisible/${name}-${c}-${d}d.jpg`);
-  return out;
-};
 const COLS = ['Control box', 'Human Box', 'Path Box', 'Log Box'];
 const ROWS = ['After 2 days', 'After 5 days', 'After 8 days'];
 
@@ -80,14 +73,18 @@ const SLIDES = [
       '<b>Recorded:</b> 40 Hz-24 kHz<br><b>Played:</b> 40 Hz-19 kHz (transducer limit)<br><b>Schedule:</b> 6 h on / 6 h off, checks on day 2 and 5, end on day 8',
       { light: true, t: '<i>30 W RMS transducer, resonant frequency 44.4 Hz, ZK-502M amp</i>' },
     ] },
-  { slug: 'ss-bact-agar', project: '02', type: 'grid', title: 'Bacteria on agar', cols: COLS, rows: ROWS, imgs: D('bacteria-agar'),
+  { slug: 'ss-bact-agar', project: '02', type: 'grid', title: 'Bacteria on agar', cols: COLS, rows: ROWS,
+    img: SS + 'bacteria-agar.png',
     marks: [{ col: 2, color: '#7a10e0' }, { col: 3, color: '#f020d0' }],
     note: '<b>Bacteria (J. lividum) on agar:</b><br><br>[1] the Path Box grew fastest<br>[2] the Log Box came second in pigment colour' },
-  { slug: 'ss-bact-liquid', project: '02', type: 'grid', title: 'Bacteria in liquid', cols: COLS, rows: ROWS, imgs: D('bacteria-liquid'),
+  { slug: 'ss-bact-liquid', project: '02', type: 'grid', title: 'Bacteria in liquid', cols: COLS, rows: ROWS,
+    img: SS + 'bacteria-liquid.png',
     note: 'In liquid media, sound seemed to change how the bacteria were structured. The Log Box culture looked the most mixed, while the Path Box culture looked the least disturbed.' },
-  { slug: 'ss-myc-agar', project: '02', type: 'grid', title: 'Mycelium on agar', cols: COLS, rows: ROWS, imgs: D('mycelium-agar'),
+  { slug: 'ss-myc-agar', project: '02', type: 'grid', title: 'Mycelium on agar', cols: COLS, rows: ROWS,
+    img: SS + 'mycelium-agar.png',
     note: '<b>Mycelium (<i>H. coralloides</i>).</b><br>On agar, the Log Box showed a longer lag phase.' },
-  { slug: 'ss-myc-liquid', project: '02', type: 'grid', title: 'Mycelium in liquid', cols: COLS, rows: ROWS, imgs: D('mycelium-liquid'),
+  { slug: 'ss-myc-liquid', project: '02', type: 'grid', title: 'Mycelium in liquid', cols: COLS, rows: ROWS,
+    img: SS + 'mycelium-liquid.png',
     note: 'Mycelium in liquid, the Log Box looked best between days 2 and 5. Overall, the results were inconclusive, and we suspect the growth media may be a factor.' },
   { slug: 'ss-results', project: '02', type: 'text', title: 'Results', caption: 'results', size: 'm',
     body: [
@@ -149,7 +146,8 @@ const SLIDES = [
     ] },
   { slug: 'cad-workshop', project: '04', type: 'image', title: 'Starting point: workshop', caption: 'starting point: workshop on CA I led in 2024', img: CAD + 'workshop-2024.jpg' },
   { slug: 'cad-led', project: '04', type: 'images', title: 'Tests with LED lights', caption: '→ tests with LED lights', imgs: LEDS },
-  { slug: 'cad-3d', project: '04', type: 'image', title: 'Tests with 3D', caption: '→ tests with 3d and THREE.js scenes', img: CAD + '3d.jpg' },
+  { slug: 'cad-3d', project: '04', type: 'embed', title: 'Tests with 3D', caption: '→ tests with 3d and THREE.js scenes (interactive)',
+    url: 'https://notsonya.github.io/ca-redone', img: CAD + '3d.jpg', activeOnly: true },
   { slug: 'cad-apps', project: '04', type: 'text-image', title: 'Possible synbio applications', size: 's', textW: 660,
     caption: '→ possible synbio applications?', url: '', img: CAD + 'protein-print.jpg',
     body: ['text how i got to the synbio applications'] },
@@ -192,7 +190,7 @@ const SLIDES = [
       '<b>DAY 5 — Sender → receiver assay</b><br>use black plate: 1 · sender supernatant: 5 mL · receiver culture: 10 mL · PBS: 10 mL<br>do Spin sender. Collect supernatant. OT-2: sender supernatant dilution, receiver in all wells, GFP time-lapse',
       '<b>DAY 6 — Checkerboard CA pattern</b><br>use sender culture: 5 mL · receiver culture: 5 mL · PBS: 10 mL · optional fresh plate<br>do Build first: sender / receiver checkerboard. Use same plate if signal stable, or a fresh one.',
     ] },
-  { slug: 'bc-hero', project: '05', type: 'image', title: '“BCursor”', caption: '“BCursor”', img: BC + 'hero-hand.jpg', box: [120, 140, 620, 660] },
+  { slug: 'bc-hero', project: '05', type: 'image', title: '“BCursor”', caption: '“BCursor”', img: BC + 'hero-hand.png', box: [120, 140, 620, 660] },
   { slug: 'bc-concept', project: '05', type: 'text', size: 'xs', title: 'BCursor concept proposal',
     heading: 'BCursor - a self-coloured bacterial cellulose (BC) interface for wearable computing',
     body: [
@@ -206,7 +204,7 @@ const SLIDES = [
   { slug: 'bc-visual', project: '05', type: 'images', title: 'Visual materials', caption: 'visual materials',
     imgs: [
       { src: BC + 'nailo-reference.jpg', note: '[One of the main references for this project is NailO: Fingernails as an Input Surface by Hybrid Body lab]' },
-      { src: BC + 'hand-3d.jpg' },
+      { src: BC + 'hand-3d.png' },
     ] },
   { slug: 'bc-dev-sim', project: '05', type: 'image', title: 'Development: simulation and biosafety', caption: 'development: Kernel/simulation/biosafety checks', img: BC + 'kernel-checks.png' },
   { slug: 'bc-dev-proto', project: '05', type: 'image', title: 'Development: physical prototype', caption: 'development: physical prototype', img: CAD + '3d.jpg' },
@@ -224,7 +222,7 @@ const SLIDES = [
     url: 'https://www.youtube.com/embed/qk01GhwsHj8', img: CC + 'viewer.jpg', activeOnly: true },
   { slug: 'cc-arch', project: '06', type: 'image', title: 'App architecture', caption: 'app architecture (mermaids)', dark: true, img: CC + 'architecture.png' },
   { slug: 'cc-portal-dev', project: '06', type: 'images', title: 'Portal development', caption: 'portal development',
-    imgs: [{ src: CC + 'portal-dev-1.gif' }, { src: CC + 'portal-dev-2.gif' }] },
-  { slug: 'cc-portal-final', project: '06', type: 'image', title: 'Portal final', caption: 'portal final', img: CC + 'portal-final.gif' },
+    imgs: [{ src: CC + 'portal-dev-1.mp4' }, { src: CC + 'portal-dev-2.mp4' }] },
+  { slug: 'cc-portal-final', project: '06', type: 'image', title: 'Portal final', caption: 'portal final', img: CC + 'portal-final.mp4' },
   { slug: 'thanks', project: '06', type: 'title', title: 'Thank you', text: 'Thank you!' },
 ];
