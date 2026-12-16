@@ -122,8 +122,9 @@ const SLIDES = [
       `pureMeow is a live-coding and cymatic sketching environment combining a Kirchhoff–Love thin-plate simulation, real-time audio/video reactivity, a custom feline syntax (live-lang.js), and an external quantum API. Rather than treating complex math or "quantum" APIs as black-box magic, the project pairs playful audiovisual experimentation with quantitative nodal-line measurements and an explicit breakdown of what is physically modeled, metaphorical, or artistic license.`,
       'Places I performed with it: Tate Late, Tate Modern; Iklektik; Algorave; Aaja Music; New Media x Algorave Live Scoring',
     ] },
-  { slug: 'pm-venn', project: '03', type: 'venn', title: 'What pureMeow is', nonum: true,
-    caption: 'interactive audiovisual instrument and simulation environment based on the 20 things to do with the cats' },
+  { slug: 'pm-venn', project: '03', type: 'image', title: 'What pureMeow is', nonum: true,
+    img: PM + 'diagram.png', box: [100, 80, 1400, 740],
+    caption: 'interactive audiovisual instrument and simulation environment or.. 20 things to build with the help of the cats' },
   { slug: 'pm-dev', project: '03', type: 'tiles', title: 'Development', caption: 'development',
     imgs: [1, 2, 3, 4, 5, 6].map(n => ({ src: `${PM}dev-${n}.jpg` })) },
   { slug: 'pm-software', project: '03', type: 'embed', title: 'Software', caption: 'software (embedded page)',
@@ -272,9 +273,10 @@ calico := 0`.trim() },
       'aim [3] (visionary) - to establish this platform as the foundational design infrastructure for spatial synthetic biology, democratising access to programmable living systems (similar to how Arduino democratised embedded electronics), to allow the researchers across disciplines (biocomputing, materials science and others) to rapidly design, simulate, and deploy spatial genetic programs without expert knowledge of quorum sensing, reaction-diffusion mathematics, or genetic circuit engineering.',
     ] },
 
-  /* ---------- 05 BCursor: 50–55 ---------- */
+  /* ---------- 05 BCursor: 50–56 ---------- */
   { slug: 'bc-title', project: '05', type: 'title', title: 'BCursor', text: 'BCursor' },
-  { slug: 'bc-hero', project: '05', type: 'image', title: '“BCursor”', caption: '“BCursor”', img: BC + 'hero-hand.png', box: [120, 140, 620, 660] },
+  { slug: 'bc-hero', project: '05', type: 'image', title: '“BCursor”', caption: 'BCursor mockup', img: BC + 'Htbaa.gif', box: [800, 100, 730, 720], scaleToBox: true,
+    leftImg: BC + 'hero-hand.png', leftBox: [120, 140, 620, 660] },
   { slug: 'bc-concept', project: '05', type: 'text', size: 'xs', title: 'BCursor concept proposal',
     heading: 'BCursor - a self-coloured bacterial cellulose (BC) interface for wearable computing',
     body: [
@@ -292,8 +294,10 @@ calico := 0`.trim() },
     ] },
   { slug: 'bc-dev-sim', project: '05', type: 'image', title: 'Development: simulation and biosafety', caption: 'Design for the melanin-producing half of the system: an inducible (pTet) cassette expressing TyrMut_Pm, an acid-tolerant tyrosinase, <br>in E. coli. Designed in Kernel. Not yet built.', img: BC + 'kernel-checks.png' },
   { slug: 'bc-dev-proto', project: '05', type: 'image', title: 'Development: physical prototype', caption: 'Codon-optimised for E. coli and simulated against the original under identical conditions. Predicted RNA and protein profiles were essentially unchanged. Both sequences passed biosecurity screening (SecureDNA).', img: BC + '3d.jpg' },
+  { slug: 'bc-dev-proto-demo', project: '05', type: 'embed', title: 'Development: physical prototype', caption: '',
+    url: 'https://notsonya.github.io/test-bc/', img: BC + '3d.jpg', activeOnly: true },
 
-  /* ---------- 06 CERAMIC COMPASS: 56–62 ---------- */
+  /* ---------- 06 CERAMIC COMPASS: 57–63 ---------- */
   { slug: 'cc-title', project: '06', type: 'title', title: 'Ceramic Compass', text: 'CERAMIC<br>COMPASS', img: CC + 'title.png' },
   { slug: 'cc-intro', project: '06', type: 'text-image', title: 'About Ceramic Compass', size: 's', textW: 500,
     url: '', img: CC + 'viewer.jpg', glb: CC + 'skin.glb', activeOnly: true, note: 'THREE.js gltf viewer',

@@ -20,6 +20,7 @@
 
   .box{position:absolute;display:flex;align-items:center;justify-content:center}
   .box img{max-width:100%;max-height:100%;object-fit:contain}
+  .box img.scale-to-box{width:100%;height:100%}
   .box iframe{width:100%;height:100%;border:0}
   .model-viewer{position:relative;width:100%;height:100%;min-height:0;overflow:hidden;background:#f1f3f5}
   .model-viewer canvas{display:block;width:100%;height:100%}
@@ -91,7 +92,7 @@ const slug = new URLSearchParams(location.search).get('s');
 const s = SLIDES.find(x => x.slug === slug) || SLIDES[0];
 const stage = document.getElementById('stage');
 
-const img = src => `<img src="${src}" alt="" onerror="ph(this)">`;
+const img = (src, className = '') => `<img${className ? ` class="${className}"` : ''} src="${src}" alt="" onerror="ph(this)">`;
 function ph(el){ const d=document.createElement('div'); d.className='ph'; d.textContent=el.getAttribute('src'); el.replaceWith(d); }
 const media = () => (s.stl || s.glb) ? `<div class="model-viewer" data-model="${s.stl || s.glb}" data-format="${s.stl ? 'stl' : 'glb'}">
     <div class="model-status">Loading 3D model…</div><div class="model-hint">Drag to rotate · scroll to zoom</div></div>`
@@ -121,7 +122,7 @@ const R = {
 
   hero: () => chrome() + box(img(s.img), [145, 115, 1310, 670]),
 
-  image: () => chrome() + box(img(s.img)) +
+  image: () => chrome() + box(img(s.img, s.scaleToBox ? 'scale-to-box' : '')) +
     (s.leftBox ? box(s.leftImg ? img(s.leftImg) : '<div class="ph">add image</div>', s.leftBox) : '') +
     (s.note ? `<div class="note abs" style="left:200px;right:200px;bottom:70px;text-align:center">${s.note}</div>` : ''),
 
