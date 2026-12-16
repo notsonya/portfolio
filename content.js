@@ -45,7 +45,8 @@ const SLIDES = [
   { slug: 'pw-software', project: '01', type: 'image', title: 'Software', caption: 'software', img: PW + 'software.png' },
   { slug: 'pw-hw-use', project: '01', type: 'image', title: 'Hardware in use', caption: 'hardware in use', img: PW + 'hardware-in-use.jpg' },
   { slug: 'pw-hw-use-2', project: '01', type: 'image', title: 'Hardware in use: exhibited', caption: 'hardware in use',
-    img: PW + 'hardware-in-use-2.jpg', box: [1040, 130, 390, 670] },
+    img: PW + 'hardware-in-use-2.jpg', box: [1040, 130, 390, 670],
+    leftImg: PW + 'hardware-in-use-3.jpg', leftBox: [200, 130, 700, 670] },
   { slug: 'pw-in-use', project: '01', type: 'image', title: 'Tool in use', caption: 'tool in use', img: PW + 'tool-in-use.png' },
   { slug: 'pw-enquiry', project: '01', type: 'embed', title: 'Full enquiry PDF', caption: 'full enquiry pdf',
     url: 'https://attachments.are.na/39969204/66ded7a0e97e2b348ff1cdbc45172015.pdf?1759245888',
@@ -113,7 +114,7 @@ const SLIDES = [
   { slug: 'ss-video', project: '02', type: 'embed', title: 'Video', caption: 'video (youtube video embedded)',
     url: 'https://www.youtube.com/embed/DNV4kB_rglM', activeOnly: true },
 
-  /* ---------- 03 pureMeow: 30–37 ---------- */
+  /* ---------- 03 pureMeow: 30–36 ---------- */
   { slug: 'pm-title', project: '03', type: 'title', title: 'pureMeow', text: 'pureMeow' },
   { slug: 'pm-intro', project: '03', type: 'text-image', title: 'About pureMeow', textW: 500, size: 's', img: PM + 'performance-red.jpg',
     note: '[me performing at New Media x Algorave Live scoring at the Foundry Collective.]',
@@ -128,12 +129,94 @@ const SLIDES = [
   { slug: 'pm-software', project: '03', type: 'embed', title: 'Software', caption: 'software (embedded page)',
     url: 'https://notsonya.github.io/pureMeow/REBUILD_IN_PROCESS_PHASE4_fix/index.html', img: PM + 'iklektik.jpg',
     activeOnly: true, allowMicrophone: true },
-  { slug: 'pm-samples', project: '03', type: 'images', title: 'Protocol samples', caption: 'some protocol samples you could try', imgs: LEDS },
+  { slug: 'pm-samples', project: '03', type: 'code-windows', title: 'Protocol samples', caption: 'some protocol samples you could try',
+    windows: [
+      { title: 'SAMPLE 1', code: `// SAMPLE 1: no audio needed
+
+making_biscuits := 0
+
+metal := glass
+
+toe_beans := 20000
+
+// going through 6 modes, 4 seconds each
+
+room := floor(meow / 4 s) mod 6
+
+mog    := choose(room = 0, 2, choose(room = 1, 3, choose(room = 2, 5, choose(room = 3, 4, choose(room = 4, 7, 6)))))
+
+litter := choose(room = 0, 5, choose(room = 1, 8, choose(room = 2, 6, choose(room = 3, 9, choose(room = 4, 3, 10)))))
+
+// slow cross-fade between a mode and its mirror
+
+kitten := 1
+
+tail   := sin(meow / 3)
+
+plate := 30 + 8 * sin(meow / 6)       // the plate slowly breathes
+
+shiver := 0.04 + 0.03 * sin(meow)
+
+colour_coat := frac(meow / 30 s)       // one full colour cycle every 30 s
+
+calico := 1
+
+fluffy := 0.7`.trim() },
+      { title: 'SAMPLE 2', code: `// SAMPLE 2 (also runs by itself, reacts to sound if there is any)
+
+making_biscuits := 0
+
+metal := glass
+
+toe_beans := 30000
+
+zoomies := 1.5
+
+fill := 1
+
+breath := 0.5 + 0.5 * sin(meow / 2)
+
+mog    := 2 + round(6 * (0.5 + 0.5 * sin(meow / 9)))
+
+litter := 3 + round(7 * (0.5 + 0.5 * sin(meow / 13)))
+
+kitten := 1
+
+tail   := 2 * sin(meow / 4)
+
+// sand is glowy and soft (jumps with bass if you play something)
+
+shiver := 0.03 + 0.05 * breath + purrr * 0.15
+
+fluffy := 0.35 + 0.3 * breath
+
+catnip := 0.1 + hiss * 0.3
+
+colour_coat := frac(meow / 20 s)
+
+// nodal lines flash in on a slow pulse
+
+calico := choose(sin(meow * 0.7) > 0.6, 1, 0)`.trim() },
+      { title: 'SAMPLE 3', code: `//SAMPLE CODE 3 audio reactive
+
+making_biscuits := 1
+
+colour_coat := white
+
+zoomies := 2
+
+claws := 15 + purrr * 60
+
+shiver := 0.04 + roar * 0.2
+
+catnip := 0.1
+
+calico := 0`.trim() },
+    ] },
   { slug: 'pm-iklektik', project: '03', type: 'image', title: 'Iklektik', img: PM + 'iklektik.jpg',
     note: '[my friend Julia Halasy djing and me performing at Iklektik.]' },
-  { slug: 'pm-demo', project: '03', type: 'embed', title: 'Demo', caption: 'demo', url: '', img: PM + 'iklektik.jpg' },
 
-  /* ---------- 04 CAD PLATFORM: 38–49 ---------- */
+  /* ---------- 04 CAD PLATFORM: 37–49 ---------- */
   { slug: 'cad-title', project: '04', type: 'title', title: 'CAD Platform', text: 'CAD Platform for<br>Programmable Spatial<br>Synthetic Biology' },
   { slug: 'cad-intro', project: '04', type: 'text', size: 's', title: 'Why and who',
     body: [
@@ -150,7 +233,7 @@ const SLIDES = [
     url: 'https://notsonya.github.io/ca-redone', img: CAD + '3d.jpg', activeOnly: true },
   { slug: 'cad-apps', project: '04', type: 'text-image', title: 'Possible synbio applications', size: 's', textW: 660,
     caption: '→ possible synbio applications?', url: '', img: CAD + 'protein-print.jpg',
-    body: ['text how i got to the synbio applications'] },
+    body: ['I\'ve worked with cellular automata before in design and 3D generative making, building tools for patterns and environments, so I was fascinated when CA came up in class. When I learned that bacteria can do something similar, quorum sensing was the first place I looked, and 1L3L was the first protein I opened and printed. Seeing a real molecule behind neighbour-sensing made the link feel concrete. That\'s why I wanted to try merging my digital CA experience with synbio tooling in a design tool for spatial synthetic biology.'] },
   { slug: 'cad-protein', project: '04', type: 'image', title: 'Protein print', caption: '1l3l protein printed on Formlabs with resin', img: CAD + 'protein-print.jpg' },
   { slug: 'cad-aim1', project: '04', type: 'image', title: 'Aim 1', img: CAD + 'aim1-plasmids.jpg',
     caption: 'aim [1] - to validate biological cellular automata pattern formation and develop an initial CAD platform prototype by using LuxI/LuxR quorum sensing circuits, Opentrons OT-2 automated liquid handling, and fluorescence time-lapse imaging.' },
@@ -170,16 +253,7 @@ const SLIDES = [
       '7. Submitted sequences to the SecureDNA screening tool (securedna.org) to verify no biosecurity-flagged sequences are present (both passed)<br>' +
       '8. Uploaded FASTA files to Twist TwistGene ordering portal added all the details',
     ] },
-  { slug: 'cad-aims23', project: '04', type: 'text-image', title: 'Future steps: aims 2 and 3', caption: 'future steps', textW: 700, size: 's',
-    img: CAD + 'ui-prototype.jpg', note: '[UI Prototype]',
-    body: [
-      'aim [2] - to expand the CAD platform into a production-ready design tool with ML-enhanced prediction by collecting sufficient experimental datasets to train ML model to predict biological implementation success and automate genetic circuit selection from high-level rules with purpose of integration into design-build-test-learn cycles',
-      'aim [3] (visionary) - to establish this platform as the foundational design infrastructure for spatial synthetic biology, democratising access to programmable living systems (similar to how Arduino democratised embedded electronics), to allow the researchers across disciplines (biocomputing, materials science and others) to rapidly design, simulate, and deploy spatial genetic programs without expert knowledge of quorum sensing, reaction-diffusion mathematics, or genetic circuit engineering.',
-    ] },
-
-  /* ---------- 05 BCursor: 50–56 ---------- */
-  { slug: 'bc-title', project: '05', type: 'title', title: 'BCursor', text: 'BCursor' },
-  { slug: 'cad-protocol', project: '05', type: 'text', size: 'xs', title: 'Experimental details',
+  { slug: 'cad-protocol', project: '04', type: 'text', size: 'xs', title: 'Experimental details',
     caption: 'experimental details (still waiting for the Twist order :) will run it in Jan)',
     body: [
       '<b>DAY 0 (Prep stocks + plates)</b><br>use: LB broth: 100 mL · agar plates: 4 · chloramphenicol: 100 µL stock used · DMSO: 100 µL · AHL: one aliquot · PBS: none yet<br>to do: pour 4 LB chloramphenicol agar plates · make 100 mL LB + chloramphenicol · prepare 1 mL chloramphenicol stock · dissolve AHL to 10 mM in 100 µL DMSO · label OT-2 plates',
@@ -190,6 +264,15 @@ const SLIDES = [
       '<b>DAY 5 — Sender → receiver assay</b><br>use black plate: 1 · sender supernatant: 5 mL · receiver culture: 10 mL · PBS: 10 mL<br>do Spin sender. Collect supernatant. OT-2: sender supernatant dilution, receiver in all wells, GFP time-lapse',
       '<b>DAY 6 — Checkerboard CA pattern</b><br>use sender culture: 5 mL · receiver culture: 5 mL · PBS: 10 mL · optional fresh plate<br>do Build first: sender / receiver checkerboard. Use same plate if signal stable, or a fresh one.',
     ] },
+  { slug: 'cad-aims23', project: '04', type: 'text-image', title: 'Future steps: aims 2 and 3', caption: 'future steps', textW: 700, size: 's',
+    img: CAD + 'ui-prototype.jpg', note: '[UI Prototype]',
+    body: [
+      'aim [2] - to expand the CAD platform into a production-ready design tool with ML-enhanced prediction by collecting sufficient experimental datasets to train ML model to predict biological implementation success and automate genetic circuit selection from high-level rules with purpose of integration into design-build-test-learn cycles',
+      'aim [3] (visionary) - to establish this platform as the foundational design infrastructure for spatial synthetic biology, democratising access to programmable living systems (similar to how Arduino democratised embedded electronics), to allow the researchers across disciplines (biocomputing, materials science and others) to rapidly design, simulate, and deploy spatial genetic programs without expert knowledge of quorum sensing, reaction-diffusion mathematics, or genetic circuit engineering.',
+    ] },
+
+  /* ---------- 05 BCursor: 50–55 ---------- */
+  { slug: 'bc-title', project: '05', type: 'title', title: 'BCursor', text: 'BCursor' },
   { slug: 'bc-hero', project: '05', type: 'image', title: '“BCursor”', caption: '“BCursor”', img: BC + 'hero-hand.png', box: [120, 140, 620, 660] },
   { slug: 'bc-concept', project: '05', type: 'text', size: 'xs', title: 'BCursor concept proposal',
     heading: 'BCursor - a self-coloured bacterial cellulose (BC) interface for wearable computing',
@@ -209,7 +292,7 @@ const SLIDES = [
   { slug: 'bc-dev-sim', project: '05', type: 'image', title: 'Development: simulation and biosafety', caption: 'development: Kernel/simulation/biosafety checks', img: BC + 'kernel-checks.png' },
   { slug: 'bc-dev-proto', project: '05', type: 'image', title: 'Development: physical prototype', caption: 'development: physical prototype', img: CAD + '3d.jpg' },
 
-  /* ---------- 06 CERAMIC COMPASS: 57–63 ---------- */
+  /* ---------- 06 CERAMIC COMPASS: 56–62 ---------- */
   { slug: 'cc-title', project: '06', type: 'title', title: 'Ceramic Compass', text: 'CERAMIC<br>COMPASS', img: CC + 'title.png' },
   { slug: 'cc-intro', project: '06', type: 'text-image', title: 'About Ceramic Compass', size: 's', textW: 500,
     url: '', img: CC + 'viewer.jpg', note: 'THREE.js gltf viewer',

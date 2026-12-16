@@ -41,6 +41,19 @@
   .row figure .im{flex:1;min-height:0;display:flex;align-items:center;justify-content:center}
   .row figure img,.row figure video{max-width:100%;max-height:100%;object-fit:contain}
 
+  .code-columns{position:absolute;left:50px;right:50px;top:120px;bottom:100px;display:grid;
+    grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+  .code-window{display:flex;flex-direction:column;min-width:0;min-height:0;overflow:hidden;
+    border:1px solid #d5d9de;border-radius:10px;background:#171b22;box-shadow:0 10px 24px rgba(0,0,0,.12)}
+  .code-titlebar{height:42px;flex:0 0 42px;display:flex;align-items:center;gap:12px;
+    padding:0 14px;background:#e8eaed;color:#20242a;font-size:14px;font-weight:600}
+  .code-dots{display:flex;gap:6px}
+  .code-dots i{width:9px;height:9px;border-radius:50%;background:#ff6058}
+  .code-dots i:nth-child(2){background:#ffbd2e}
+  .code-dots i:nth-child(3){background:#28c840}
+  .code-window pre{flex:1;min-width:0;min-height:0;overflow:auto;margin:0;padding:18px;
+    background:#171b22;color:#e6edf3;white-space:pre;font:14px/1.55 ui-monospace,Menlo,monospace;tab-size:2;user-select:text}
+
   .side{position:absolute;left:830px;top:120px;width:720px;height:680px;display:flex;flex-direction:column;gap:30px}
   .side figure{flex:1;min-height:0;display:flex;align-items:center;gap:20px}
   .side img,.side .ph{width:440px;height:100%;object-fit:contain}
@@ -81,6 +94,7 @@ const chrome = () =>
   (s.caption ? `<div class="caption">${s.caption}</div>` : '') +
   (s.project !== '00' && !s.nonum ? `<div class="num">${s.project}</div>` : '');
 const paras = a => a.map(p => typeof p === 'string' ? `<p>${p}</p>` : `<p class="light">${p.t}</p>`).join('');
+const escapeHtml = text => text.replace(/[&<>]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]));
 const figureMedia = f => f.video
   ? `<video src="${f.src}" controls playsinline preload="metadata"></video>`
   : img(f.src);
@@ -97,12 +111,17 @@ const R = {
   hero: () => chrome() + box(img(s.img), [145, 115, 1310, 670]),
 
   image: () => chrome() + box(img(s.img)) +
+    (s.leftBox ? box(s.leftImg ? img(s.leftImg) : '<div class="ph">add image</div>', s.leftBox) : '') +
     (s.note ? `<div class="note abs" style="left:200px;right:200px;bottom:70px;text-align:center">${s.note}</div>` : ''),
 
   embed: () => chrome() + box(media()),
 
   images: () => chrome() + `<div class="row">${s.imgs.map(f =>
     `<figure><div class="im">${figureMedia(f)}</div>${f.note ? `<div class="note">${f.note}</div>` : ''}</figure>`).join('')}</div>`,
+
+  'code-windows': () => chrome() + `<div class="code-columns">${s.windows.map(w =>
+    `<section class="code-window"><div class="code-titlebar"><div class="code-dots" aria-hidden="true"><i></i><i></i><i></i></div>${w.title}</div>
+      <pre tabindex="0"><code>${escapeHtml(w.code)}</code></pre></section>`).join('')}</div>`,
 
   stack: () => chrome() + `<div class="image-stack">${s.imgs.map(src => img(src)).join('')}</div>`,
 
